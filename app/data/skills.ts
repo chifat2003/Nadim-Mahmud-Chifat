@@ -1,19 +1,42 @@
+export interface Skill {
+  name: string;
+  level: number;
+}
+
 export interface SkillCategory {
   name: string;
-  skills: string[];
+  skills: Skill[];
 }
 
 export const skillCategories: SkillCategory[] = [
   {
     name: "Frontend",
-    skills: ["Next.js", "React.js", "JavaScript", "HTML", "CSS"],
+    skills: [
+      { name: "Next.js", level: 85 },
+      { name: "React.js", level: 75 },
+      { name: "JavaScript", level: 70 },
+      { name: "HTML", level: 90 },
+      { name: "CSS", level: 90 },
+    ],
   },
   {
     name: "Backend",
-    skills: ["Express.js", "Node.js", "MongoDB"],
+    skills: [
+      { name: "Express.js", level: 80 },
+      { name: "Node.js", level: 80 },
+      { name: "MongoDB", level: 85 },
+    ],
   },
   {
     name: "Tools / Other",
-    skills: ["Git", "GitHub", "VS Code", "Postman", "Tailwind CSS", "npm", "Vercel"],
+    skills: [
+      { name: "Git", level: 80 },
+      { name: "GitHub", level: 95 },
+      { name: "VS Code", level: 95 },
+      { name: "Postman", level: 90 },
+      { name: "Tailwind CSS", level: 95 },
+      { name: "npm", level: 90 },
+      { name: "Vercel", level: 90 },
+    ],
   },
 ];

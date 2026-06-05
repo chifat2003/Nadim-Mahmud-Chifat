@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { ProjectDetail } from "@/app/components/ProjectDetail";
 import { projects } from "@/app/data/projects";
 
 export function generateStaticParams() {
@@ -19,9 +20,7 @@ export default async function ProjectDetailPage({
 
   return (
     <section className="mx-auto w-full max-w-3xl flex-1 px-6 py-24">
-      <h1 className="font-mono text-sm text-foreground-muted">
-        Project detail template lands in Milestone 4
-      </h1>
+      <ProjectDetail project={project} />
     </section>
   );
 }

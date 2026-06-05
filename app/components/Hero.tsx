@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
-import gsap from "gsap";
+import { gsap } from "@/app/lib/gsap";
 import type { Profile } from "@/app/data/profile";
 
 export function Hero({ profile }: { profile: Profile }) {
@@ -17,17 +17,22 @@ export function Hero({ profile }: { profile: Profile }) {
     ).matches;
     if (prefersReducedMotion) return;
 
-    const elements = container.querySelectorAll("[data-anim]");
-    const tl = gsap.timeline({ defaults: { ease: "power2.out" } });
-    tl.from(elements, {
-      opacity: 0,
-      y: 24,
-      duration: 0.5,
-      stagger: 0.12,
-    });
+    const ctx = gsap.context(() => {
+      const elements = container.querySelectorAll("[data-anim]");
+      gsap.timeline({ defaults: { ease: "power2.out" } }).from(elements, {
+        opacity: 0,
+        y: 24,
+        duration: 0.5,
+        stagger: 0.12,
+      });
+    }, container);
 
+    // revert() (not kill()) restores the original inline styles, so
+    // interrupting the animation mid-flight never leaves elements stuck
+    // at a partial opacity if this component instance gets reused by
+    // Next.js's router cache on a later navigation back to this route.
     return () => {
-      tl.kill();
+      ctx.revert();
     };
   }, []);
 

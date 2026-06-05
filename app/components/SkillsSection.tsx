@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { gsap, ScrollTrigger } from "@/app/lib/gsap";
+import { getSkillIcon } from "@/app/lib/skillIcons";
 import type { SkillCategory } from "@/app/data/skills";
 
 export function SkillsSection({
@@ -23,7 +24,8 @@ export function SkillsSection({
       const cards = container.querySelectorAll("[data-skill-card]");
 
       cards.forEach((card) => {
-        const badges = card.querySelectorAll("[data-skill-badge]");
+        const rows = card.querySelectorAll("[data-skill-row]");
+        const bars = card.querySelectorAll("[data-skill-bar]");
 
         if (prefersReducedMotion) return;
 
@@ -38,12 +40,24 @@ export function SkillsSection({
           },
         });
 
-        gsap.from(badges, {
+        gsap.from(rows, {
           opacity: 0,
           y: 10,
           duration: 0.35,
           ease: "power2.out",
-          stagger: 0.05,
+          stagger: 0.06,
+          scrollTrigger: {
+            trigger: card,
+            start: "top 85%",
+          },
+        });
+
+        gsap.from(bars, {
+          scaleX: 0,
+          transformOrigin: "left center",
+          duration: 0.6,
+          ease: "power2.out",
+          stagger: 0.06,
           scrollTrigger: {
             trigger: card,
             start: "top 85%",
@@ -69,16 +83,30 @@ export function SkillsSection({
           <h2 className="mb-4 font-mono text-sm text-foreground-muted">
             {category.name}
           </h2>
-          <div className="flex flex-wrap gap-2">
-            {category.skills.map((skill) => (
-              <span
-                key={skill}
-                data-skill-badge
-                className="rounded-full border border-border bg-background px-3 py-1 text-sm text-foreground"
-              >
-                {skill}
-              </span>
-            ))}
+          <div className="flex flex-col gap-4">
+            {category.skills.map((skill) => {
+              const Icon = getSkillIcon(skill.name);
+              return (
+                <div key={skill.name} data-skill-row>
+                  <div className="mb-1.5 flex items-center justify-between">
+                    <span className="flex items-center gap-1.5 text-sm text-foreground">
+                      {Icon && <Icon aria-hidden="true" className="h-4 w-4" />}
+                      {skill.name}
+                    </span>
+                    <span className="text-xs text-foreground-muted">
+                      {skill.level}%
+                    </span>
+                  </div>
+                  <div className="h-1.5 rounded-full bg-background">
+                    <div
+                      data-skill-bar
+                      className="h-1.5 rounded-full bg-accent"
+                      style={{ width: `${skill.level}%` }}
+                    />
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       ))}

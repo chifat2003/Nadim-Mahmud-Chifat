@@ -5,5 +5,8 @@ export interface Contact {
   footerNote?: string;
 }
 
-// Filled during Milestone 5 (Contact + Footer polish).
-export const contact: Contact | null = null;
+export const contact: Contact = {
+  email: "nmchifat2004@gmail.com",
+  phone: "+8801518918681",
+  whatsapp: "+8801518918681",
+};

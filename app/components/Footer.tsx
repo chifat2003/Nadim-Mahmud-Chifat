@@ -1,3 +1,6 @@
+"use client";
+
+import { motion } from "motion/react";
 import { profile } from "@/app/data/profile";
 import { contact } from "@/app/data/contact";
 
@@ -15,23 +18,32 @@ export function Footer() {
           <ul className="flex items-center gap-4">
             {profile.socialLinks.map((link) => (
               <li key={link.url}>
-                <a
+                <motion.a
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-accent"
+                  whileHover={{ scale: 1.08 }}
+                  whileTap={{ scale: 0.95 }}
+                  transition={{ duration: 0.15 }}
+                  className="inline-block hover:text-accent"
                 >
                   {link.label}
-                </a>
+                </motion.a>
               </li>
             ))}
           </ul>
         )}
 
         {contact?.email && (
-          <a href={`mailto:${contact.email}`} className="hover:text-accent">
+          <motion.a
+            href={`mailto:${contact.email}`}
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.97 }}
+            transition={{ duration: 0.15 }}
+            className="inline-block hover:text-accent"
+          >
             {contact.email}
-          </a>
+          </motion.a>
         )}
       </div>
     </footer>
