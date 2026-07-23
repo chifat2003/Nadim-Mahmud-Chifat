@@ -3,5 +3,17 @@ export interface SkillCategory {
   skills: string[];
 }
 
-// Filled during Milestone 3 (About + Skills + Education).
-export const skillCategories: SkillCategory[] = [];
+export const skillCategories: SkillCategory[] = [
+  {
+    name: "Frontend",
+    skills: ["Next.js", "React.js", "JavaScript", "HTML", "CSS"],
+  },
+  {
+    name: "Backend",
+    skills: ["Express.js", "Node.js", "MongoDB"],
+  },
+  {
+    name: "Tools / Other",
+    skills: ["Git", "GitHub", "VS Code", "Postman", "Tailwind CSS", "npm", "Vercel"],
+  },
+];

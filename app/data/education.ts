@@ -6,5 +6,10 @@ export interface EducationEntry {
   notes?: string;
 }
 
-// Filled during Milestone 3 (About + Skills + Education).
-export const education: EducationEntry[] = [];
+export const education: EducationEntry[] = [
+  {
+    institution: "National University",
+    degree: "BSc in Chemistry",
+    duration: "2023–2027",
+  },
+];
