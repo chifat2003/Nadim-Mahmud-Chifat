@@ -16,6 +16,7 @@ import {
   SiVercel,
   SiTypescript,
   SiShopify,
+  SiFastapi,
 } from "react-icons/si";
 import { VscVscode } from "react-icons/vsc";
 
@@ -37,6 +38,7 @@ const skillIconMap: Record<string, IconType> = {
   Vercel: SiVercel,
   TypeScript: SiTypescript,
   Shopify: SiShopify,
+  FastAPI: SiFastapi,
 };
 
 export function getSkillIcon(skill: string): IconType | undefined {
