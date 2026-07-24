@@ -25,9 +25,36 @@ function countTechStacks(projects: Project[]): TechCount[] {
 export function LanguagesChart({ projects }: { projects: Project[] }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [hovered, setHovered] = useState<string | null>(null);
+  const [canScrollPrev, setCanScrollPrev] = useState(false);
+  const [canScrollNext, setCanScrollNext] = useState(false);
 
   const data = countTechStacks(projects);
   const max = Math.max(...data.map((d) => d.count), 1);
+
+  const updateScrollButtons = () => {
+    const container = containerRef.current;
+    if (!container) return;
+    setCanScrollPrev(container.scrollLeft > 4);
+    setCanScrollNext(
+      container.scrollLeft + container.clientWidth < container.scrollWidth - 4,
+    );
+  };
+
+  const slide = (direction: "prev" | "next") => {
+    const container = containerRef.current;
+    if (!container) return;
+    const amount = container.clientWidth * 0.8;
+    container.scrollBy({
+      left: direction === "next" ? amount : -amount,
+      behavior: "smooth",
+    });
+  };
+
+  useEffect(() => {
+    updateScrollButtons();
+    window.addEventListener("resize", updateScrollButtons);
+    return () => window.removeEventListener("resize", updateScrollButtons);
+  }, [data.length]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -41,8 +68,8 @@ export function LanguagesChart({ projects }: { projects: Project[] }) {
     const ctx = gsap.context(() => {
       const bars = container.querySelectorAll("[data-chart-bar]");
       gsap.from(bars, {
-        scaleX: 0,
-        transformOrigin: "left center",
+        scaleY: 0,
+        transformOrigin: "bottom center",
         duration: 0.6,
         ease: "power2.out",
         stagger: 0.06,
@@ -62,44 +89,91 @@ export function LanguagesChart({ projects }: { projects: Project[] }) {
 
   return (
     <section className="mx-auto w-full max-w-5xl px-6 py-16">
-      <h2 className="mb-8 text-xl font-semibold tracking-tight">
-        Tech Stack Across Projects
-      </h2>
+      <div className="mb-8 flex items-center justify-between">
+        <h2 className="text-xl font-semibold tracking-tight">
+          Tech Stack Across Projects
+        </h2>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            aria-label="Scroll left"
+            onClick={() => slide("prev")}
+            disabled={!canScrollPrev}
+            className="flex h-9 w-9 items-center justify-center rounded-full bg-accent text-accent-foreground shadow-sm transition-opacity hover:opacity-90 disabled:pointer-events-none disabled:opacity-30"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              className="h-4 w-4"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            aria-label="Scroll right"
+            onClick={() => slide("next")}
+            disabled={!canScrollNext}
+            className="flex h-9 w-9 items-center justify-center rounded-full bg-accent text-accent-foreground shadow-sm transition-opacity hover:opacity-90 disabled:pointer-events-none disabled:opacity-30"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              className="h-4 w-4"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M9 18l6-6-6-6" />
+            </svg>
+          </button>
+        </div>
+      </div>
 
-      <div ref={containerRef} className="flex flex-col gap-3">
+      <div
+        ref={containerRef}
+        onScroll={updateScrollButtons}
+        className="scrollbar-hide flex items-end gap-4 overflow-x-auto pb-2 sm:gap-6"
+      >
         {data.map((tech) => (
           <div
             key={tech.name}
-            className="relative flex items-center gap-3"
+            className="relative flex w-14 shrink-0 flex-col items-center gap-2 sm:w-16"
             onMouseEnter={() => setHovered(tech.name)}
             onMouseLeave={() => setHovered(null)}
           >
-            <span className="w-28 shrink-0 text-sm text-foreground-muted">
-              {tech.name}
-            </span>
-            <div className="relative h-2.5 flex-1 rounded-full bg-surface">
+            <AnimatePresence>
+              {hovered === tech.name && (
+                <motion.div
+                  initial={{ opacity: 0, y: 4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 4 }}
+                  transition={{ duration: 0.15 }}
+                  className="pointer-events-none absolute -top-8 rounded-md border border-border bg-surface px-2 py-1 text-xs text-foreground shadow-sm"
+                >
+                  {tech.count} project{tech.count === 1 ? "" : "s"}
+                </motion.div>
+              )}
+            </AnimatePresence>
+            <div className="relative flex h-40 w-full items-end rounded-md bg-surface">
               <div
                 data-chart-bar
-                className="h-2.5 rounded-full bg-accent"
-                style={{ width: `${(tech.count / max) * 100}%` }}
+                className="w-full rounded-md bg-accent"
+                style={{ height: `${(tech.count / max) * 100}%` }}
               />
-              <AnimatePresence>
-                {hovered === tech.name && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 4 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 4 }}
-                    transition={{ duration: 0.15 }}
-                    className="pointer-events-none absolute -top-8 left-0 rounded-md border border-border bg-surface px-2 py-1 text-xs text-foreground shadow-sm"
-                    style={{ left: `${(tech.count / max) * 100}%` }}
-                  >
-                    {tech.count} project{tech.count === 1 ? "" : "s"}
-                  </motion.div>
-                )}
-              </AnimatePresence>
             </div>
-            <span className="w-6 shrink-0 text-right text-sm text-foreground-muted">
+            <span className="text-sm text-foreground-muted">
               {tech.count}
+            </span>
+            <span className="max-w-full truncate text-center text-xs text-foreground-muted">
+              {tech.name}
             </span>
           </div>
         ))}

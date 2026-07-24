@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
+import Image from "next/image";
 import { getSkillIcon } from "@/app/lib/skillIcons";
 import type { Project } from "@/app/data/projects";
 
@@ -12,6 +13,18 @@ export function ProjectDetail({ project }: { project: Project }) {
       transition={{ duration: 0.35, ease: "easeOut" }}
       className="flex flex-col gap-8"
     >
+      {project.imageSrc && (
+        <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-border">
+          <Image
+            src={project.imageSrc}
+            alt={project.name}
+            fill
+            className="object-cover"
+            priority
+          />
+        </div>
+      )}
+
       <div>
         <h1 className="text-2xl font-semibold tracking-tight">
           {project.name}

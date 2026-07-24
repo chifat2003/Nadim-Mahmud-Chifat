@@ -55,7 +55,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col">
         <Navbar navItems={navItems} />
         <main className="flex flex-1 flex-col">{children}</main>
-        <Footer />
+        <Footer navItems={navItems} />
       </body>
     </html>
   );

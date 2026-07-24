@@ -73,7 +73,7 @@ export function ProjectsGrid({ projects }: { projects: Project[] }) {
             <div className="flex flex-1 flex-col gap-3 p-6">
               <h2 className="text-lg font-semibold">{project.name}</h2>
 
-              <div className="flex flex-wrap gap-1.5">
+              <div className="flex flex-1 flex-wrap gap-1.5">
                 {project.techStack.map((tech) => (
                   <span
                     key={tech}
@@ -83,10 +83,6 @@ export function ProjectsGrid({ projects }: { projects: Project[] }) {
                   </span>
                 ))}
               </div>
-
-              <p className="flex-1 text-sm text-foreground-muted">
-                {project.description}
-              </p>
 
               <Link
                 href={`/projects/${project.slug}`}
