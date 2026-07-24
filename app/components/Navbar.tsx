@@ -52,7 +52,7 @@ export function Navbar({ navItems }: { navItems: NavItem[] }) {
           <Link
             ref={logoRef}
             href="/"
-            className="font-mono text-sm font-medium tracking-tight text-foreground transition-colors hover:text-accent"
+            className="font-mono text-lg font-semibold tracking-tight text-foreground transition-colors hover:text-accent"
             onClick={() => setOpen(false)}
           >
             nadim mahmud chifat

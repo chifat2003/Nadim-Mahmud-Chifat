@@ -16,7 +16,8 @@ export const profile: Profile = {
   fullName: "Nadim Mahmud Chifat",
   designation: "Fullstack Developer",
   photoSrc: "/profilepicture.png",
-  // Resume PDF not provided yet — button stays present but inert.
+  resumeSrc:
+    "https://drive.google.com/file/d/1SpOGfJuAmYlzSkXovo4l30BaXWmBSB6h/view?usp=drive_link",
   socialLinks: [
     { label: "GitHub", url: "https://github.com/chifat2003" },
     {

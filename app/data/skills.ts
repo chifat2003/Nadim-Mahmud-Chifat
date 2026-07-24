@@ -8,6 +8,13 @@ export interface SkillCategory {
   skills: Skill[];
 }
 
+export interface Language {
+  flag: string;
+  name: string;
+  proficiency: string;
+  note?: string;
+}
+
 export const skillCategories: SkillCategory[] = [
   {
     name: "Frontend",
@@ -38,5 +45,24 @@ export const skillCategories: SkillCategory[] = [
       { name: "npm", level: 90 },
       { name: "Vercel", level: 90 },
     ],
+  },
+];
+
+export const softSkills: Language[] = [
+  {
+    flag: "🇬🇧",
+    name: "English",
+    proficiency: "Professional Working Proficiency",
+    note: "Estimated IELTS mock score: 6.5–7.0",
+  },
+  {
+    flag: "🇮🇳",
+    name: "Hindi",
+    proficiency: "Conversational",
+  },
+  {
+    flag: "🇧🇩",
+    name: "Bengali",
+    proficiency: "Native",
   },
 ];

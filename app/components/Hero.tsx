@@ -8,6 +8,7 @@ import { Typewriter } from "@/app/components/Typewriter";
 import { getSkillIcon } from "@/app/lib/skillIcons";
 import { getSocialIcon } from "@/app/lib/socialIcons";
 import type { Profile } from "@/app/data/profile";
+import type { Language } from "@/app/data/skills";
 
 const ROLES = [
   "Fullstack Developer",
@@ -44,9 +45,11 @@ export interface HeroStats {
 export function Hero({
   profile,
   stats,
+  languages,
 }: {
   profile: Profile;
   stats: HeroStats;
+  languages: Language[];
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -165,6 +168,24 @@ export function Hero({
           <p data-anim className="max-w-xl text-foreground-muted">
             {profile.tagline}
           </p>
+        )}
+
+        {languages.length > 0 && (
+          <ul
+            data-anim
+            className="flex flex-wrap items-center justify-center gap-2 lg:justify-start"
+          >
+            {languages.map((language) => (
+              <li
+                key={language.name}
+                title={language.proficiency}
+                className="flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1 text-xs text-foreground-muted"
+              >
+                <span aria-hidden="true">{language.flag}</span>
+                {language.name}
+              </li>
+            ))}
+          </ul>
         )}
 
         {statItems.length > 0 && (

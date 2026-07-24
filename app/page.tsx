@@ -9,7 +9,7 @@ import { TerminalSection } from "@/app/components/TerminalSection";
 import { CTABanner } from "@/app/components/CTABanner";
 import { profile } from "@/app/data/profile";
 import { about } from "@/app/data/about";
-import { skillCategories } from "@/app/data/skills";
+import { skillCategories, softSkills } from "@/app/data/skills";
 import { projects } from "@/app/data/projects";
 import { experience } from "@/app/data/experience";
 import { education } from "@/app/data/education";
@@ -33,7 +33,7 @@ export default async function Home() {
 
   return (
     <>
-      <Hero profile={profile} stats={heroStats} />
+      <Hero profile={profile} stats={heroStats} languages={softSkills} />
       <AboutTeaser about={about} />
       <SkillsTeaser categories={skillCategories} />
       <ProjectsTeaser projects={projects} />
