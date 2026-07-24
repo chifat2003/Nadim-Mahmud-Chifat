@@ -40,7 +40,7 @@ export function AboutTeaser({ about }: { about: About }) {
   return (
     <section
       ref={containerRef}
-      className="mx-auto w-full max-w-3xl px-6 py-16"
+      className="mx-auto w-full max-w-5xl px-6 py-16"
     >
       <div data-anim className="mb-4 flex items-center justify-between">
         <h2 className="text-xl font-semibold tracking-tight">About</h2>

@@ -5,7 +5,7 @@ import { motion } from "motion/react";
 
 export function CTABanner() {
   return (
-    <section className="mx-auto w-full max-w-3xl px-6 py-16">
+    <section className="mx-auto w-full max-w-5xl px-6 py-16">
       <div className="flex flex-col items-center gap-4 rounded-2xl border border-border bg-surface px-6 py-12 text-center">
         <h2 className="text-xl font-semibold tracking-tight">
           Let&apos;s work together

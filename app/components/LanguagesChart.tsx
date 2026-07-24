@@ -61,7 +61,7 @@ export function LanguagesChart({ projects }: { projects: Project[] }) {
   if (data.length === 0) return null;
 
   return (
-    <section className="mx-auto w-full max-w-3xl px-6 py-16">
+    <section className="mx-auto w-full max-w-5xl px-6 py-16">
       <h2 className="mb-8 text-xl font-semibold tracking-tight">
         Tech Stack Across Projects
       </h2>

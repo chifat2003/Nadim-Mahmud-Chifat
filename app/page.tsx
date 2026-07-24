@@ -5,12 +5,15 @@ import { ProjectsTeaser } from "@/app/components/ProjectsTeaser";
 import { LanguagesChart } from "@/app/components/LanguagesChart";
 import { GithubActivity } from "@/app/components/GithubActivity";
 import { CurrentlyLearning } from "@/app/components/CurrentlyLearning";
+import { TerminalSection } from "@/app/components/TerminalSection";
 import { CTABanner } from "@/app/components/CTABanner";
 import { profile } from "@/app/data/profile";
 import { about } from "@/app/data/about";
 import { skillCategories } from "@/app/data/skills";
 import { projects } from "@/app/data/projects";
 import { experience } from "@/app/data/experience";
+import { education } from "@/app/data/education";
+import { contact } from "@/app/data/contact";
 import { currentlyLearning } from "@/app/data/currentlyLearning";
 import { getGithubStats, getGithubContributions } from "@/app/lib/github";
 
@@ -39,6 +42,15 @@ export default async function Home() {
         <GithubActivity stats={githubStats} contributions={githubContributions} />
       )}
       <CurrentlyLearning data={currentlyLearning} />
+      <TerminalSection
+        profile={profile}
+        about={about}
+        skillCategories={skillCategories}
+        projects={projects}
+        contact={contact}
+        experience={experience}
+        education={education}
+      />
       <CTABanner />
     </>
   );

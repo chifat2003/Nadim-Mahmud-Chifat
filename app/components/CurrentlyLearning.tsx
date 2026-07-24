@@ -37,7 +37,7 @@ export function CurrentlyLearning({ data }: { data: CurrentlyLearningData }) {
   }, []);
 
   return (
-    <section className="mx-auto w-full max-w-3xl px-6 py-16">
+    <section className="mx-auto w-full max-w-5xl px-6 py-16">
       <div
         ref={containerRef}
         className="flex flex-col items-center gap-2 rounded-2xl border border-border bg-surface px-6 py-8 text-center"

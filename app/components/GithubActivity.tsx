@@ -79,7 +79,7 @@ export function GithubActivity({
   }, []);
 
   return (
-    <section className="mx-auto w-full max-w-3xl px-6 py-16">
+    <section className="mx-auto w-full max-w-5xl px-6 py-16">
       <div className="mb-8 flex items-center justify-between">
         <h2 className="text-xl font-semibold tracking-tight">
           GitHub Activity
