@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { motion } from "motion/react";
+import { gsap } from "@/app/lib/gsap";
 import { ThemeToggle } from "./ThemeToggle";
 
 interface NavItem {
@@ -13,17 +15,49 @@ interface NavItem {
 export function Navbar({ navItems }: { navItems: NavItem[] }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const logoRef = useRef<HTMLAnchorElement>(null);
+
+  useEffect(() => {
+    const logo = logoRef.current;
+    if (!logo) return;
+
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    if (prefersReducedMotion) return;
+
+    const ctx = gsap.context(() => {
+      gsap.from(logo, {
+        opacity: 0,
+        x: -16,
+        duration: 0.5,
+        ease: "power2.out",
+      });
+    });
+
+    return () => {
+      ctx.revert();
+    };
+  }, []);
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur">
       <nav className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
-        <Link
-          href="/"
-          className="font-mono text-sm font-medium tracking-tight text-foreground"
-          onClick={() => setOpen(false)}
+        <motion.span
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
+          transition={{ duration: 0.15 }}
+          className="inline-block"
         >
-          nadim mahmud chifat
-        </Link>
+          <Link
+            ref={logoRef}
+            href="/"
+            className="font-mono text-sm font-medium tracking-tight text-foreground transition-colors hover:text-accent"
+            onClick={() => setOpen(false)}
+          >
+            nadim mahmud chifat
+          </Link>
+        </motion.span>
 
         <ul className="hidden items-center gap-6 md:flex">
           {navItems.map((item) => {

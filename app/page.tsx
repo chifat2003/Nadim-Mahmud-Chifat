@@ -10,6 +10,7 @@ import { profile } from "@/app/data/profile";
 import { about } from "@/app/data/about";
 import { skillCategories } from "@/app/data/skills";
 import { projects } from "@/app/data/projects";
+import { experience } from "@/app/data/experience";
 import { currentlyLearning } from "@/app/data/currentlyLearning";
 import { getGithubStats, getGithubContributions } from "@/app/lib/github";
 
@@ -21,9 +22,15 @@ export default async function Home() {
     getGithubContributions(GITHUB_USERNAME),
   ]);
 
+  const heroStats = {
+    publicRepos: githubStats?.publicRepos ?? null,
+    skillsCount: skillCategories.flatMap((c) => c.skills).length,
+    experienceDuration: experience[0]?.duration ?? null,
+  };
+
   return (
     <>
-      <Hero profile={profile} />
+      <Hero profile={profile} stats={heroStats} />
       <AboutTeaser about={about} />
       <SkillsTeaser categories={skillCategories} />
       <ProjectsTeaser projects={projects} />
