@@ -2,7 +2,6 @@ import { Suspense } from "react";
 import { Hero } from "@/app/components/Hero";
 import { AboutTeaser } from "@/app/components/AboutTeaser";
 import { SkillsTeaser } from "@/app/components/SkillsTeaser";
-import { ProjectsTeaser } from "@/app/components/ProjectsTeaser";
 import { LanguagesChart } from "@/app/components/LanguagesChart";
 import { GithubActivityServer } from "@/app/components/GithubActivityServer";
 import { CurrentlyLearning } from "@/app/components/CurrentlyLearning";
@@ -29,7 +28,6 @@ export default function Home() {
       <Hero profile={profile} stats={heroStats} languages={softSkills} />
       <AboutTeaser about={about} />
       <SkillsTeaser categories={skillCategories} />
-      <ProjectsTeaser projects={projects} />
       <LanguagesChart projects={projects} />
       <Suspense fallback={null}>
         <GithubActivityServer />
