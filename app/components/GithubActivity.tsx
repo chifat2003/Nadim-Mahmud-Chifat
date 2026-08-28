@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef } from "react";
-import { gsap, ScrollTrigger } from "@/app/lib/gsap";
+import { gsap } from "@/app/lib/gsap";
 import type { ContributionDay, GithubStats } from "@/app/lib/github";
 
 const LEVEL_CLASSES: Record<ContributionDay["level"], string> = {
@@ -74,7 +74,6 @@ export function GithubActivity({
 
     return () => {
       ctx.revert();
-      ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
     };
   }, []);
 

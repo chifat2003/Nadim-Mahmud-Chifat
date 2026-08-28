@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { gsap, ScrollTrigger } from "@/app/lib/gsap";
+import { gsap } from "@/app/lib/gsap";
 import { getSkillIcon } from "@/app/lib/skillIcons";
 import type { Project } from "@/app/data/projects";
 
@@ -36,7 +36,6 @@ export function ProjectsTeaser({ projects }: { projects: Project[] }) {
 
     return () => {
       ctx.revert();
-      ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
     };
   }, []);
 
