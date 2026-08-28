@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { gsap } from "@/app/lib/gsap";
+import { gsap, ScrollTrigger } from "@/app/lib/gsap";
 import { getSkillIcon } from "@/app/lib/skillIcons";
 import type { Project } from "@/app/data/projects";
 
@@ -20,24 +20,39 @@ export function ProjectsTeaser({ projects }: { projects: Project[] }) {
     ).matches;
     if (prefersReducedMotion) return;
 
-    const ctx = gsap.context(() => {
-      gsap.from(container.querySelectorAll("[data-project-teaser-card]"), {
-        opacity: 0,
-        y: 24,
-        duration: 0.5,
-        ease: "power2.out",
-        stagger: 0.1,
-        scrollTrigger: {
-          trigger: container,
-          start: "top 85%",
-        },
-      });
-    }, container);
+    // Small delay to ensure DOM is fully ready after hydration
+    const timeoutId = setTimeout(() => {
+      const ctx = gsap.context(() => {
+        const cards = container.querySelectorAll("[data-project-teaser-card]");
+        
+        if (cards.length === 0) return;
+
+        gsap.from(cards, {
+          opacity: 0,
+          y: 24,
+          duration: 0.5,
+          ease: "power2.out",
+          stagger: 0.1,
+          scrollTrigger: {
+            trigger: container,
+            start: "top 85%",
+          },
+        });
+
+        // Refresh ScrollTrigger after setup to recalculate positions
+        ScrollTrigger.refresh();
+      }, container);
+
+      // Store cleanup function in ref for proper cleanup
+      return () => {
+        ctx.revert();
+      };
+    }, 100);
 
     return () => {
-      ctx.revert();
+      clearTimeout(timeoutId);
     };
-  }, []);
+  }, [featured]);
 
   return (
     <section className="mx-auto w-full max-w-5xl px-6 py-16">
