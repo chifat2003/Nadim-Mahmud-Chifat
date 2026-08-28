@@ -1,9 +1,10 @@
+import { Suspense } from "react";
 import { Hero } from "@/app/components/Hero";
 import { AboutTeaser } from "@/app/components/AboutTeaser";
 import { SkillsTeaser } from "@/app/components/SkillsTeaser";
 import { ProjectsTeaser } from "@/app/components/ProjectsTeaser";
 import { LanguagesChart } from "@/app/components/LanguagesChart";
-import { GithubActivity } from "@/app/components/GithubActivity";
+import { GithubActivityServer } from "@/app/components/GithubActivityServer";
 import { CurrentlyLearning } from "@/app/components/CurrentlyLearning";
 import { TerminalSection } from "@/app/components/TerminalSection";
 import { CTABanner } from "@/app/components/CTABanner";
@@ -15,18 +16,10 @@ import { experience } from "@/app/data/experience";
 import { education } from "@/app/data/education";
 import { contact } from "@/app/data/contact";
 import { currentlyLearning } from "@/app/data/currentlyLearning";
-import { getGithubStats, getGithubContributions } from "@/app/lib/github";
 
-const GITHUB_USERNAME = "chifat2003";
-
-export default async function Home() {
-  const [githubStats, githubContributions] = await Promise.all([
-    getGithubStats(GITHUB_USERNAME),
-    getGithubContributions(GITHUB_USERNAME),
-  ]);
-
+export default function Home() {
   const heroStats = {
-    publicRepos: githubStats?.publicRepos ?? null,
+    publicRepos: null,
     skillsCount: skillCategories.flatMap((c) => c.skills).length,
     experienceDuration: experience[0]?.duration ?? null,
   };
@@ -38,9 +31,9 @@ export default async function Home() {
       <SkillsTeaser categories={skillCategories} />
       <ProjectsTeaser projects={projects} />
       <LanguagesChart projects={projects} />
-      {githubStats && (
-        <GithubActivity stats={githubStats} contributions={githubContributions} />
-      )}
+      <Suspense fallback={null}>
+        <GithubActivityServer />
+      </Suspense>
       <CurrentlyLearning data={currentlyLearning} />
       <TerminalSection
         profile={profile}
