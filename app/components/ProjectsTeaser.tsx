@@ -1,58 +1,12 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { gsap } from "@/app/lib/gsap";
-import { getSkillIcon } from "@/app/lib/skillIcons";
+// import { getSkillIcon } from "@/app/lib/skillIcons";
 import type { Project } from "@/app/data/projects";
 
 export function ProjectsTeaser({ projects }: { projects: Project[] }) {
-  const containerRef = useRef<HTMLDivElement>(null);
   const featured = projects.slice(0, 3);
-
-  useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    if (prefersReducedMotion) return;
-
-    // Small delay to ensure DOM is fully ready after hydration
-    const timeoutId = setTimeout(() => {
-      const ctx = gsap.context(() => {
-        const cards = container.querySelectorAll("[data-project-teaser-card]");
-        
-        if (cards.length === 0) return;
-
-        gsap.from(cards, {
-          opacity: 0,
-          y: 24,
-          duration: 0.5,
-          ease: "power2.out",
-          stagger: 0.1,
-          scrollTrigger: {
-            trigger: container,
-            start: "top 85%",
-          },
-        });
-
-        // Refresh ScrollTrigger after setup to recalculate positions
-        ScrollTrigger.refresh();
-      }, container);
-
-      // Store cleanup function in ref for proper cleanup
-      return () => {
-        ctx.revert();
-      };
-    }, 100);
-
-    return () => {
-      clearTimeout(timeoutId);
-    };
-  }, [featured]);
 
   return (
     <section className="mx-auto w-full max-w-5xl px-6 py-16">
@@ -68,18 +22,14 @@ export function ProjectsTeaser({ projects }: { projects: Project[] }) {
         </Link>
       </div>
 
-      <div
-        ref={containerRef}
-        className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3"
-      >
+      <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
         {featured.map((project) => {
-          const PrimaryIcon = getSkillIcon(project.techStack[0]);
+          // const PrimaryIcon = getSkillIcon(project.techStack[0]);
 
           return (
             <Link
               key={project.slug}
               href={`/projects/${project.slug}`}
-              data-project-teaser-card
               className="flex flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-opacity hover:opacity-90"
             >
               {project.imageSrc ? (
@@ -93,12 +43,12 @@ export function ProjectsTeaser({ projects }: { projects: Project[] }) {
                 </div>
               ) : (
                 <div className="flex aspect-video w-full items-center justify-center bg-background">
-                  {PrimaryIcon && (
+                  {/* {PrimaryIcon && (
                     <PrimaryIcon
                       aria-hidden="true"
                       className="h-10 w-10 text-foreground-muted"
                     />
-                  )}
+                  )} */}
                 </div>
               )}
 
@@ -107,6 +57,16 @@ export function ProjectsTeaser({ projects }: { projects: Project[] }) {
                 <p className="line-clamp-2 text-sm text-foreground-muted">
                   {project.description}
                 </p>
+                {/* <div className="mt-auto flex flex-wrap gap-1 pt-2">
+                  {project.techStack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded-full bg-background px-2 py-0.5 text-xs text-foreground-muted"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div> */}
               </div>
             </Link>
           );
