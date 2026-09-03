@@ -30,7 +30,7 @@ export default function Home() {
       <AboutTeaser about={about} />
       <SkillsTeaser categories={skillCategories} />
       <ProjectsTeaser projects={projects} />
-      <LanguagesChart projects={projects} />
+      {/* <LanguagesChart projects={projects} /> */}
       <Suspense fallback={null}>
         <GithubActivityServer />
       </Suspense>
