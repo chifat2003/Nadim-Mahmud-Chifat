@@ -1,4 +1,6 @@
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000";
+// All admin requests go through /api/proxy/* (Next.js server-side proxy)
+// This avoids cross-origin cookie issues between frontend and Express backend
+const PROXY = "/api/proxy";
 
 export interface AdminProject {
   _id: string;
@@ -36,9 +38,9 @@ export class ApiError extends Error {
 }
 
 async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
-  const res = await fetch(`${API_URL}${path}`, {
+  const res = await fetch(`${PROXY}${path}`, {
     ...options,
-    credentials: "include",
+    credentials: "same-origin",
     headers: {
       "Content-Type": "application/json",
       ...options.headers,
